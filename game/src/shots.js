@@ -32,7 +32,8 @@ function runShot(game, shotName) {
 
   // One consistent day of fishing for the shop and log shots: three catches that add
   // up, and a purse that equals 40 starting coins + takings − the gear bought (rod 90
-  // + bait 60). The HUD then reads 'Caught 3' and 'Takings: 174' beside the purse.
+  // + bait 60). The HUD then reads 'Caught 3' and 'Takings: 183' beside the purse,
+  // which leaves 73 coins — enough for the 70-coin Wobble Spinner to show a green BUY.
   function seedConsistentDay() {
     const state = game.state;
     state.day = 3;
@@ -40,7 +41,7 @@ function runShot(game, shotName) {
     const mult = currentGearStats(state).coinMult * currentWeather(state).coinMult;
     const seeds = [
       { id: 'reedperch', weight: 1.2 },
-      { id: 'goldenbream', weight: 2.3 },
+      { id: 'goldenbream', weight: 2.6 },
       { id: 'tomcat', weight: 3.0 },
     ];
     for (const seed of seeds) {
@@ -72,9 +73,9 @@ function runShot(game, shotName) {
   }
 
   if (shotName === 'fight') {
-    // A Golden Bream on a deep line — mid-fight, tension climbing into the amber band,
+    // A Bronze Carp on a deep line — mid-fight, tension climbing into the amber band,
     // with the bobber held clear of the two zone buoys so the line reads as one chain.
-    game.forceFight('goldenbream', 2.8, 0.62);
+    game.forceFight('carp', 6, 0.62);
     smartReel(() => game.mode === MODE.FIGHT && game.fish && game.fish.fishDistance > 0.5, 25);
     if (game.mode === MODE.FIGHT) {
       const nearBuoy = (f) => {

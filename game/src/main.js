@@ -239,7 +239,7 @@ function createGame(canvas, { seed = 20261213, scripted = false } = {}) {
     drawGulls(ctx, game.time);
     drawWater(ctx, game.time);
     drawShoreProps(ctx, game.time);
-    drawBuoys(ctx, game.time);
+    drawBuoys(ctx, game.time, !game.modal);
     drawBoat(ctx, game.time);
     drawPier(ctx);
     drawSceneRig(ctx);

@@ -114,8 +114,9 @@ function drawShoreProps(ctx, time) {
   }
 }
 
-// Two buoys with little flags, and the zone name they stand for.
-function drawBuoys(ctx, time) {
+// Two buoys with little flags, and the zone name they stand for. Labels are optional:
+// modals paint over the water, so callers hide them while a panel is open.
+function drawBuoys(ctx, time, showLabels = true) {
   const marks = [
     { x: SCENE.buoyShallowX, label: ZONE_NAMES[1] },
     { x: SCENE.buoyDeepX, label: ZONE_NAMES[2] },
@@ -144,16 +145,18 @@ function drawBuoys(ctx, time) {
     ctx.lineTo(m.x, SCENE.horizonY - 8 + bob);
     ctx.closePath();
     ctx.fill();
-    ctx.save();
-    ctx.globalAlpha = 0.8;
-    ctx.font = "bold 11px 'Trebuchet MS','Segoe UI',system-ui,sans-serif";
-    ctx.textAlign = 'center';
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = 'rgba(20,40,55,0.65)';
-    ctx.strokeText(m.label, m.x, SCENE.horizonY + 28 + bob);
-    ctx.fillStyle = '#FFF6E0';
-    ctx.fillText(m.label, m.x, SCENE.horizonY + 28 + bob);
-    ctx.restore();
+    if (showLabels !== false) {
+      ctx.save();
+      ctx.globalAlpha = 0.8;
+      ctx.font = "bold 11px 'Trebuchet MS','Segoe UI',system-ui,sans-serif";
+      ctx.textAlign = 'center';
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(20,40,55,0.65)';
+      ctx.strokeText(m.label, m.x, SCENE.horizonY + 28 + bob);
+      ctx.fillStyle = '#FFF6E0';
+      ctx.fillText(m.label, m.x, SCENE.horizonY + 28 + bob);
+      ctx.restore();
+    }
   }
 }
 

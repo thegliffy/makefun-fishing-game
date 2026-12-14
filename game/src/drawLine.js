@@ -106,17 +106,17 @@ function drawBobber(ctx, x, y, dip, wobble = 0) {
 
 // Underwater: the hooked fish shadow cruising under the bobber while fighting.
 function drawFightFish(ctx, fish, lureX, time) {
-  const depth = 40 + (1 - fish.stamina) * 12;
+  const depth = 80 + (1 - fish.stamina) * 14;
   const fx = lureX + fish.jitterX;
   const fy = SCENE.horizonY + depth + fish.jitterY;
-  const size = 30 + Math.min(1, fish.weight / 8) * 50;
+  const size = 44 + Math.min(1, fish.weight / 8) * 76;
   // Leader from the dipped bobber down to the fish so the hookup reads at a glance.
   ctx.save();
   ctx.strokeStyle = 'rgba(250,252,255,0.9)';
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(lureX, SCENE.horizonY + 14);
-  ctx.quadraticCurveTo((lureX + fx) / 2 + 4, (SCENE.horizonY + fy) / 2 + 4, fx + size * 0.32, fy - 2);
+  ctx.quadraticCurveTo((lureX + fx) / 2 + 4, (SCENE.horizonY + fy) / 2 + 4, fx - size * 0.42, fy - 2);
   ctx.stroke();
   // Splash rings straining around the bobber.
   ctx.strokeStyle = 'rgba(255,255,255,0.4)';
@@ -131,7 +131,7 @@ function drawFightFish(ctx, fish, lureX, time) {
   ctx.restore();
   ctx.save();
   ctx.globalAlpha = 0.85 + fish.stamina * 0.15;
-  drawFish(ctx, fish.species, fx, fy, size, { tailPhase: time * (fish.surging ? 16 : 7), dim: true, flip: true });
+  drawFish(ctx, fish.species, fx, fy, size, { tailPhase: time * (fish.surging ? 16 : 7), dim: false, flip: true });
   ctx.restore();
   // Bubbles trailing a surging fish.
   if (fish.surging) {

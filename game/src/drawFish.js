@@ -12,16 +12,18 @@ function drawFish(ctx, species, x, y, size, { tailPhase = 0, flip = false, dim =
   ctx.rotate(angle);
   if (flip) ctx.scale(-1, 1);
 
-  // Tail: a fan that wags.
+  // Tail: a fan that wags. The pivot sits inside the body's rear (which starts at
+  // -L*0.30..0.34) and the fan carries a base, so it reads attached at any wag angle.
   const wag = Math.sin(tailPhase) * 0.35;
   ctx.save();
-  ctx.translate(-L * 0.44, 0);
+  ctx.translate(-L * 0.36, 0);
   ctx.rotate(wag);
   ctx.fillStyle = fin;
   ctx.beginPath();
-  ctx.moveTo(0, 0);
+  ctx.moveTo(0, -H * 0.12);
   ctx.lineTo(-L * 0.2, -H * 0.42);
   ctx.quadraticCurveTo(-L * 0.12, 0, -L * 0.2, H * 0.42);
+  ctx.lineTo(0, H * 0.12);
   ctx.closePath();
   ctx.fill();
   ctx.restore();
