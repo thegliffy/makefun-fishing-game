@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Reedsby Cove — a fishing day</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0B2432; overflow: hidden; }
+    #game { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="720"></canvas>
+  <!-- Plain scripts in dependency order: one job per file, no build step, works from file:// too. -->
+  <script src="./src/config.js"></script>
+  <script src="./src/random.js"></script>
+  <script src="./src/species.js"></script>
+  <script src="./src/gear.js"></script>
+  <script src="./src/weather.js"></script>
+  <script src="./src/state.js"></script>
+  <script src="./src/audio.js"></script>
+  <script src="./src/particles.js"></script>
+  <script src="./src/drawText.js"></script>
+  <script src="./src/input.js"></script>
+  <script src="./src/cast.js"></script>
+  <script src="./src/fishing.js"></script>
+  <script src="./src/drawFish.js"></script>
+  <script src="./src/drawSky.js"></script>
+  <script src="./src/drawWater.js"></script>
+  <script src="./src/drawPier.js"></script>
+  <script src="./src/drawLine.js"></script>
+  <script src="./src/drawHud.js"></script>
+  <script src="./src/drawPanels.js"></script>
+  <script src="./src/main.js"></script>
+  <script src="./src/shots.js"></script>
+</body>
+</html>
