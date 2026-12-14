@@ -39,6 +39,26 @@ function drawWater(ctx, time) {
   }
   ctx.restore();
 
+  // Cheap reflections: dark smears wobbling under the pilings and angler, plus a faint
+  // warm column beneath the sun (x=880). Reuses the existing wave phase; no new assets.
+  ctx.save();
+  ctx.fillStyle = '#0E3550';
+  const smears = [[70, 442], [150, 442], [186, 336], [232, 442]];
+  for (let i = 0; i < smears.length; i += 1) {
+    for (let s = 0; s < 3; s += 1) {
+      ctx.globalAlpha = 0.16 - s * 0.02;
+      ctx.fillRect(smears[i][0] - 1.5 + Math.sin(time * 1.6 + i * 1.7 + s * 0.9) * 2.5, smears[i][1] + s * 26, 3, 18);
+    }
+  }
+  const warm = ctx.createLinearGradient(0, y0, 0, y0 + 160);
+  warm.addColorStop(0, 'rgba(255,199,92,0.34)');
+  warm.addColorStop(0.5, 'rgba(255,199,92,0.18)');
+  warm.addColorStop(1, 'rgba(255,199,92,0)');
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = warm;
+  ctx.fillRect(866, y0, 28, 160);
+  ctx.restore();
+
   // Wave dashes drifting at two speeds; bolder toward the viewer.
   ctx.save();
   ctx.strokeStyle = PALETTE.waveHi;

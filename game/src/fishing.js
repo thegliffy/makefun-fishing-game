@@ -101,11 +101,14 @@ function updateFight(fish, dt, holding) {
 
   const fight = fish.species.fight;
   const alive = fish.stamina > 0 ? 1 : 0.25;
+  // An exhausted fish still comes to hand — at half reel power — so a tired fish is
+  // winnable instead of a dead state that only drifts away. No new rng calls here.
+  const reelPower = fish.stamina > 0 ? 1 : 0.5;
 
-  if (holding && fish.stamina > 0) {
-    fish.fishDistance -= GAMEPLAY.reelSpeedBase * fish.gear.reelMult * dt;
-    fish.tension += GAMEPLAY.tensionReelDrag * fish.gear.tensionDragMult * (1 + fight * 0.8) * dt;
-    fish.stamina -= GAMEPLAY.exhaustBase * (1 + fight * 0.5) * fish.gear.reelMult * dt;
+  if (holding) {
+    fish.fishDistance -= GAMEPLAY.reelSpeedBase * fish.gear.reelMult * reelPower * dt;
+    fish.tension += GAMEPLAY.tensionReelDrag * fish.gear.tensionDragMult * (1 + fight * 0.8) * reelPower * dt;
+    fish.stamina -= GAMEPLAY.exhaustBase * (1 + fight * 0.5) * fish.gear.reelMult * reelPower * dt;
     fish.reelTick -= dt;
   } else {
     fish.tension -= GAMEPLAY.tensionDecay * dt;

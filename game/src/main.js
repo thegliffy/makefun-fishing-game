@@ -304,7 +304,7 @@ function createGame(canvas, { seed = 20261213, scripted = false } = {}) {
       case MODE.CHARGE: return 'release over the zone you want';
       case MODE.FLY: return '';
       case MODE.WAIT: return game.rig && game.rig.biting ? 'STRIKE! click now!' : 'wait for the bobber to dive…';
-      case MODE.FIGHT: return 'hold to reel in · let go before the red';
+      case MODE.FIGHT: return ''; // the fight panel already carries its helper text
       case MODE.CATCH: return '';
       case MODE.DAY_END: return '';
       default: return '';
